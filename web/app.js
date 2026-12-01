@@ -158,19 +158,20 @@ function renderFinding(finding, existing, comparisonId, query) {
     card.append(node("p",
       "Beklenen " + showValue(finding.expected) + " · Gözlenen " + showValue(finding.observed), "field-values"));
   }
-  card.append(node("p", "Form kararı · " + finding.form_decision, "field-values"), actions, correction, feedback);
+  const formDecision = finding.form_decision ?? "Belirtilmemiş";
+  card.append(node("p", "Form kararı · " + formDecision, "field-values"), actions, correction, feedback);
   return card;
 }
 
 function render(result, query) {
   get("product").textContent = result.product_code;
-  get("revision").textContent = "Revizyon " + result.revision;
+  get("revision").textContent = "Revizyon " + (result.revision ?? "bilinmiyor");
   const { spec, form, photo } = result.evidence;
   get("spec-source").textContent = spec.file + " · Sayfa " + spec.page;
   get("form-source").textContent = form.file + " · Satır " + form.row;
   get("spec-quote").textContent = "“" + spec.quote + "”";
   get("form-quote").textContent = "“" + form.quote + "”";
-  get("form-decision").textContent = result.form_decision;
+  get("form-decision").textContent = result.form_decision ?? "Belirtilmemiş";
 
   const list = get("finding-list");
   list.replaceChildren();

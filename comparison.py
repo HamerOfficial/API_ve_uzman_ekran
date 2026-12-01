@@ -50,12 +50,12 @@ def validate(expected, observed):
             f"gözlenen {observed['product_code']}. Karşılaştırma durduruldu."
         )
 
-    for key in ("revision", "label", "form_decision"):
-        required(expected, key, "expected", nonempty, "boş olmayan metin")
-    required(expected, "screw_count", "expected", count, "negatif olmayan tam sayı")
-    for key, check in (("screw_count", count), ("label", nonempty)):
-        required(observed, key, "observed", lambda value: value is None or check(value),
-                 "geçerli değer veya null")
+    for name, item in (("expected", expected), ("observed", observed)):
+        required(item, "screw_count", name, lambda v: v is None or count(v),
+                 "negatif olmayan tam sayı veya null")
+        required(item, "label", name, lambda v: v is None or nonempty(v), "boş olmayan metin veya null")
+    for key in ("revision", "form_decision"):
+        required(expected, key, "expected", lambda v: v is None or nonempty(v), "boş olmayan metin veya null")
     required(observed, "uncertain", "observed", lambda value: type(value) is bool, "true veya false")
 
     document = required(expected, "evidence", "expected", lambda v: type(v) is dict, "JSON nesnesi")
@@ -80,7 +80,7 @@ def compare(expected, observed):
     findings = []
     for field in ("screw_count", "label"):
         target, actual = expected[field], observed[field]
-        if observed["uncertain"] or actual is None:
+        if observed["uncertain"] or target is None or actual is None:
             status = "needs_review"
             message = "Uzman incelemesi gerekli"
         elif target != actual:

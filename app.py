@@ -110,7 +110,7 @@ def save_decision(path, comparison, body):
     return record
 
 
-def create_app(cases=None, review_path=None):
+def create_app(cases=None, review_path=None, *, image_root=None):
     demo = cases is None
     cases = CASES if demo else cases
     review_path = ROOT / "review_decisions.json" if review_path is None else review_path
@@ -152,7 +152,8 @@ def create_app(cases=None, review_path=None):
             expected_path, observed_path = cases[case]
             result = compare(read_input(expected_path), read_input(observed_path))
             if route == "/api/image":
-                photo = observed_path.parent / result["evidence"]["photo"]["image"]
+                base = observed_path.parent if image_root is None else image_root
+                photo = base / result["evidence"]["photo"]["image"]
                 mime = mimetypes.guess_type(photo)[0]
                 if mime not in IMAGE_TYPES or not photo.is_file():
                     return respond("404 Not Found", {"error": "Desteklenen görsel dosyası bulunamadı."})
@@ -174,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description="Montaj kalite inceleme demosu")
     parser.add_argument("--expected", type=Path)
     parser.add_argument("--observed", type=Path)
+    parser.add_argument("--image-root", type=Path, help="Göreli fotoğraf yollarının başlangıç dizini")
     parser.add_argument("--reviews", type=Path, help="Uzman karar dosyasının yolu")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=3000)
@@ -181,7 +183,8 @@ def main():
     if (args.expected is None) != (args.observed is None):
         parser.error("--expected ve --observed birlikte verilmelidir.")
     custom = {"dosya": (args.expected, args.observed)} if args.expected else None
-    with make_server(args.host, args.port, create_app(custom, args.reviews)) as server:
+    app = create_app(custom, args.reviews, image_root=args.image_root)
+    with make_server(args.host, args.port, app) as server:
         print(f"Montaj kalite inceleme: http://{args.host}:{args.port}", flush=True)
         try:
             server.serve_forever()
