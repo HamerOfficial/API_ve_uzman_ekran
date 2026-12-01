@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montaj kalite inceleme</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <div class="brand">Montaj kalite inceleme</div>
+      <span id="mode" class="mode" hidden>Sentetik demo</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">Uzman incelemesi</p>
+        <h1 id="product">Montaj incelemesi</h1>
+        <p id="revision" class="muted"></p>
+      </div>
+      <div id="sample-controls" hidden>
+        <label for="case">Örnek girdi çifti</label>
+        <select id="case">
+          <option value="hatali">Hatalı örnek · 3 vida / A</option>
+          <option value="dogru">Doğru örnek · 4 vida / B</option>
+        </select>
+      </div>
+    </div>
+    <p id="error" class="alert" role="alert" hidden></p>
+    <div id="content" hidden>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="photo-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="photo-title">Fotoğraf kanıtı</h2>
+              <p id="photo-name" class="meta"></p>
+            </div>
+            <div class="legend"><span class="screw-key">Vida</span><span class="label-key">Etiket</span></div>
+          </div>
+          <div class="photo" id="photo-stage">
+            <img id="photo" alt="İncelenen montaj parçası">
+            <div id="regions" aria-hidden="true"></div>
+          </div>
+          <p id="photo-status" class="photo-status meta" role="status"></p>
+        </section>
+        <section class="panel findings" aria-labelledby="findings-title">
+          <div class="panel-header">
+            <h2 id="findings-title">Bulgular</h2>
+            <span id="summary" class="badge"></span>
+          </div>
+          <div id="finding-list"></div>
+        </section>
+      </div>
+
+      <section class="panel documents" aria-labelledby="documents-title">
+        <div class="panel-header"><h2 id="documents-title">Belge kanıtları</h2></div>
+        <div class="document-grid">
+          <article>
+            <h3>Şartname</h3>
+            <blockquote id="spec-quote"></blockquote>
+            <p class="meta" id="spec-source"></p>
+          </article>
+          <article>
+            <h3>Kontrol formu <span class="badge form-badge" id="form-decision"></span></h3>
+            <blockquote id="form-quote"></blockquote>
+            <p class="meta" id="form-source"></p>
+          </article>
+        </div>
+      </section>
+      <footer>Nihai ürün kararını kalite uzmanı verir.</footer>
+    </div>
+  </main>
+</body>
+</html>

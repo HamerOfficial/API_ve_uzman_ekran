@@ -1,0 +1,41 @@
+{
+  "product_code": "DEMO-01",
+  "screw_count": 4,
+  "label": "B",
+  "uncertain": false,
+  "evidence": {
+    "image": "correct.jpg",
+    "screw_regions": [
+      [
+        150,
+        161,
+        114,
+        112
+      ],
+      [
+        1277,
+        165,
+        112,
+        111
+      ],
+      [
+        150,
+        739,
+        114,
+        114
+      ],
+      [
+        1276,
+        740,
+        113,
+        114
+      ]
+    ],
+    "label_region": [
+      919,
+      397,
+      362,
+      203
+    ]
+  }
+}
